@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signin / Login</title>
+    
+    <style>
+       * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 65px;
+        width: 100%;
+        padding: 0 40px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+    }
+
+    /* LEFT LOGO */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-left img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    /* RIGHT LINKS */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    
+    .nav-links li a {
+      position: relative;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      padding-bottom: 5px;
+    }
+
+    /* UNDERLINE EFFECT */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: #fff;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* LOGIN BUTTON */
+    .login-btn {
+      
+      padding: 2px 13px;
+      border-radius: 25px;
+      color: #000;
+      background: linear-gradient(135deg,#3c54d9,#192d78);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn::after {
+      display: none;
+    }
+
+    .login-btn:hover{
+       transform: scale(1.05);
+    }   
+
+        body{
+            height: 100vh;
+            width: 100vw;
+            background: url("img/Login (4).jpg") 
+            no-repeat center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            width: 360px;
+            margin-top: 80px;
+        }
+
+        .form-box{
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(
+                    135deg,
+                  rgba(255,255,255,0.3),
+                  rgba(255,255,255,0.1)
+          );
+        }
+
+        h2{
+            color: #fff;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .input-group{
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .input-group input{
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #fff;
+            color: #fff;
+            outline: none;
+        }
+
+        .input-group label{
+            position: absolute;
+            top: 10px;
+            left: 0;
+            color: #ddd;
+            transition: .3s;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label
+        {
+            top: -12px;
+            font-size: 12px;
+            color: #00e5ff;
+        }
+
+        .input-group span{
+            position: absolute;
+            right: 5px;
+            top: 10px;
+            cursor: pointer;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg,#3c54d9,#192d78);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+         }
+        .switch-text{
+            text-align: center;
+            margin-top: 15px;
+            color: #eee;
+        }
+
+        .link{
+            color: #00e5ff;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        
+    </style>
+</head>
+<body class="fade-in">
+     <!--Navbar-->
+
+    <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo-text">LogIn</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="">Home</a></li>
+      <li><a href="">Details</a></li>
+
+      <li><a href="">Contact</a></li>
+      <li><a href="">Anout Us</a></li>
+      <li><a href="" class="login-btn">Login</a></li>
+    </ul>
+  </nav>
+
+
+    <div class="container">
+        <form action="" class="form-box">
+            <h2 id="title">Sign In</h2>
+
+            <div class="input-group" id="emailField" >
+                <input type="email"  name="email" id="email" required>
+                <label for="email">Email</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="username" id="username" required>
+                <label for="username">Username</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" id="password" required>
+                <label for="password">Password</label>
+                <span  onclick="togglePassword()">👁</span>
+            </div>
+
+            <button type="button" id="btn">Sign In</button>
+
+            <p class="switch-text">
+                <span id="switchMsg">Already have an account</span>
+                <span class="link" onclick="toggleForm()">Log In</span>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        let isSignIn = true;
+
+        function toggleForm(){
+            const title=document.getElementById("title");
+            const btn=document.getElementById("btn");
+            const msg=document.getElementById("switchMsg");
+            const link=document.querySelector(".link");
+            const emailField=document.getElementById("emailField");
+
+            if(isSignIn){
+                //switched to Login
+                title.innerHTML="Log In";
+                btn.innerHTML="Log In";
+                msg.innerHTML="Don't have an account?";
+                link.innerHTML="Sign In";
+                emailField.style.display="none";
+            }
+
+            else{
+                //switched to sign in
+                title.innerHTML="Sign In";
+                btn.innerHTML="Sign In";
+                msg.innerHTML="Already have an account?";
+                link.innerHTML="Log In";
+                emailField.style.display="block";
+            }
+
+            isSignIn=!isSignIn;
+        }
+
+        function togglePassword(){
+            const pass=document.getElementById("password");
+            pass.type =pass.type ==="password" ? "text" : "password";
+        }
+
+        //button click event
+        document.getElementById("btn").addEventListener("click",function(){
+            const email = document.getElementById("email").value;
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+        if(isSignIn){
+
+             if(email === "") {
+            alert("Please enter your email");
+            return;
+        }
+
+        if(username === "") {
+            alert("Please enter your username");
+            return;
+        }
+
+        if(password === "") {
+            alert("Please enter your password");
+            return;
+        }
+
+
+        fetch("http://localhost:8080/api/signup",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify({
+                email:email,
+                username: username,
+                password: password
+            })
+        })
+        .then(res => res.text())
+        .then(data => alert(data));
+
+    }else{
+
+        //login
+         if(username === "") {
+            alert("Please enter your username");
+            return;
+        }
+
+        if(password === "") {
+            alert("Please enter your password");
+            return;
+        }
+
+
+        fetch("http://localhost:8080/api/login", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        username: username,
+        password: password
+    })
+})
+.then(res => res.text())
+.then(data => alert(data));
+    }
+    });
+    </script>
+</body>
+</html>
